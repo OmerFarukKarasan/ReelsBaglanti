@@ -21,3 +21,7 @@ Kod ve belgeler OpenAI Codex desteğiyle hazırlandı. Ekran kayıtları Android
 [İlan ve teklif tasarımı üzerine blog yazısı](Blog.md) · [Emülatör kaydı](Demo.mp4)
 
 Veritabanı kontrolleri için proje kökünde `python3 check_db.py` çalıştırın. Test, ayrı bir bellek veritabanı kullanır.
+
+## Testler
+
+`./gradlew testDebugUnitTest` Türkçe harfleri, arama ile teklif filtresinin birlikte çalışmasını ve boş aramada sıralamayı kontrol eder. `python3 check_db.py` geçici bir SQLite veritabanında teklif kısıtlarını, karar değişikliğini ve bağlı kaydın silinmesini sınar.

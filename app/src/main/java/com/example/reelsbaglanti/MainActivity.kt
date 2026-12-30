@@ -82,8 +82,7 @@ class MainActivity:ComponentActivity(){
                             FilterChip(only,{only=true},{Text((if(brand)"Gelen teklifler" else "Tekliflerim")+" · "+bids.size)})
                         }
                         Field("İlan, marka veya kategori ara",search){search=it}
-                        val visible=jobs.filter { (!only||it.id in bids)&&
-                            "${it.brand} ${it.title} ${it.category}".lowercase(tr).contains(search.trim().lowercase(tr)) }
+                        val visible = filterJobs(jobs, bids, only, search)
                         if(visible.isEmpty())Text(if(only&&bids.isEmpty())"Henüz teklif yok." else "Eşleşen ilan yok.")
                         visible.forEach { j ->
                             Surface(onClick={page=j.id},shape=RoundedCornerShape(20.dp),color=Color.White){
@@ -98,21 +97,7 @@ class MainActivity:ComponentActivity(){
                             }
                         }
                     } else if(page==-1){
-                        Heading("Yeni ilan")
-                        var b by rememberSaveable{mutableStateOf("")}
-                        var t by rememberSaveable{mutableStateOf("")}
-                        var c by rememberSaveable{mutableStateOf("")}
-                        var p by rememberSaveable{mutableStateOf("")}
-                        var i by rememberSaveable{mutableStateOf("")}
-                        Field("Marka adı",b){b=it}
-                        Field("İlan başlığı",t){t=it}
-                        Field("Kategori",c){c=it}
-                        Field("Bütçe (TL)",p,true){p=it}
-                        Field("Video süresi ve çekim detayları",i,lines=3){i=it}
-                        Text("Tüm alanları doldur ve pozitif bir tam sayı gir.",fontSize=13.sp)
-                        Action("İlanı yayımla",listOf(b,t,c,i).all{it.isNotBlank()}&&(p.toIntOrNull()?:0)>0){
-                            db.publish(b.trim(),t.trim(),i.trim(),p.toInt(),c.trim());refresh()
-                        }
+                        NewJobForm(db, ::refresh)
                     } else if(job!=null){
                         val bid=bids[page]
                         Column(Modifier.fillMaxWidth().background(ink,RoundedCornerShape(22.dp)).padding(22.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
@@ -150,5 +135,37 @@ class MainActivity:ComponentActivity(){
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun NewJobForm(db: Store, onPublished: () -> Unit) {
+    var brand by rememberSaveable { mutableStateOf("") }
+    var title by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf("") }
+    var budget by rememberSaveable { mutableStateOf("") }
+    var details by rememberSaveable { mutableStateOf("") }
+
+    Heading("Yeni ilan")
+    Field("Marka adı", brand) { brand = it }
+    Field("İlan başlığı", title) { title = it }
+    Field("Kategori", category) { category = it }
+    Field("Bütçe (TL)", budget, true) { budget = it }
+    Field("Video süresi ve çekim detayları", details, lines = 3) { details = it }
+    Text("Tüm alanları doldur ve pozitif bir tam sayı gir.", fontSize = 13.sp)
+
+    val amount = budget.toIntOrNull() ?: 0
+    val complete = listOf(brand, title, category, details).all { it.isNotBlank() }
+    Action("İlanı yayımla", complete && amount > 0) {
+        db.publish(brand.trim(), title.trim(), details.trim(), amount, category.trim())
+        onPublished()
+    }
+}
+
+internal fun filterJobs(jobs: List<Job>, bids: Map<Int, Bid>, onlyWithBids: Boolean, search: String): List<Job> {
+    val query = search.trim().lowercase(tr)
+    return jobs.filter { job ->
+        val matches = "${job.brand} ${job.title} ${job.category}".lowercase(tr).contains(query)
+        matches && (!onlyWithBids || job.id in bids)
     }
 }
