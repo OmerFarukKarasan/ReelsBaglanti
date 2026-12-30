@@ -24,4 +24,4 @@ Android API 37 emülatöründe kafenin 4.200 TL tutarındaki teklifi kabul edild
 
 Teknik kaynaklar: [Compose durumu](https://developer.android.com/develop/ui/compose/state) ve [SQLite yabancı anahtarları](https://www.sqlite.org/foreignkeys.html).
 
-Uygulama kodu, testler ve bu metin OpenAI Codex desteğiyle hazırlandı.
+

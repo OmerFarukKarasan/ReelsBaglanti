@@ -14,7 +14,7 @@ Android Studio ile bu klasörü açın. Android SDK 37 ve Studio ile gelen JDK 2
 ## Kod ve kapsam
 app/src/main/java/com/example/reelsbaglanti/MainActivity.kt ekran durumunu ve formları, Store.kt veritabanını yönetir. Tutarlar 1–9.999.999 TL arası tam sayıdır. Sorgular yerel küçük veri kümesi için eşzamanlıdır. Bir ilanda yalnız bir teklif bulunabilir. Roller aynı kullanıcı tarafından değiştirilebilir. Yetkilendirme, uzak sunucu, ödeme ve video yükleme yoktur. Gerçek müşteri verisi kullanmayın.
 
-Kod ve belgeler OpenAI Codex desteğiyle hazırlandı. Ekran kayıtları Android emülatöründeki kurgu örneklerdir.
+Ekran kayıtları Android emülatöründeki kurgu örneklerdir.
 
 ## Proje belgeleri
 
